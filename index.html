@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SGQR Studio — printable SGQR poster &amp; PayNow QR generator</title>
+<meta name="description" content="Create a printable SGQR poster or a PayNow QR code with an optional fixed amount, extra wallets and payment logos. Everything runs in your browser.">
+<meta name="keywords" content="SGQR, PayNow QR code, QR code generator, Singapore QR payment, PayNow poster, EMV QR, printable QR code, payment QR">
+<meta name="author" content="SGQR Studio">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f5f9">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://jctansg.github.io/sgqr-paynow/">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/sgqr-paynow/">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/sgqr-paynow/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/sgqr-paynow/">
+<meta property="og:title" content="SGQR Studio — printable SGQR poster &amp; PayNow QR generator">
+<meta property="og:description" content="Create a printable SGQR poster or a PayNow QR code with an optional fixed amount, extra wallets and payment logos. Everything runs in your browser.">
+<meta property="og:site_name" content="SGQR Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ms_MY">
+<meta property="og:locale:alternate" content="ta_IN">
+<meta property="og:image" content="https://jctansg.github.io/sgqr-paynow/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="SGQR Studio — printable SGQR posters and PayNow QR codes, generated privately in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SGQR Studio — printable SGQR poster &amp; PayNow QR generator">
+<meta name="twitter:description" content="Create a printable SGQR poster or a PayNow QR code with an optional fixed amount, extra wallets and payment logos. Everything runs in your browser.">
+<meta name="twitter:image" content="https://jctansg.github.io/sgqr-paynow/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/sgqr-paynow/",
+  "inLanguage": ["en", "zh", "ms", "ta"],
+  "name": "SGQR Studio",
+  "description": "Create a printable SGQR poster or a PayNow QR code with an optional fixed amount, extra wallets and payment logos. Everything runs in your browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Printable SGQR poster PNG (1080x1460 at 2x download)",
+    "Square PayNow QR with the PayNow mark",
+    "Business UEN or personal mobile / NRIC / FIN proxy",
+    "Optional fixed amount and payment reference",
+    "Extra wallets: GrabPay, WeChat Pay, AliPay",
+    "Upload up to 24 payment logos onto the poster",
+    "Private by default — nothing leaves the browser"
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand-row">
+      <div class="brand">
+        <img class="brand-mark" id="brandMark" alt="SGQR" width="47" height="27">
+        <span class="brand-text">
+          <strong data-i18n="header.brand">Payment QR studio</strong>
+          <span data-i18n="header.tagline">SGQR poster &amp; PAYNOW code</span>
+        </span>
+      </div>
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="lang.label">Language</span>
+        <select id="langSelect" data-i18n-attr="aria-label:lang.label" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+      </label>
+      <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:footer.share;title:footer.share" aria-label="Share" title="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="footer.share">Share</span>
+      </button>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= form ================= -->
+    <form class="card" id="form" autocomplete="off" novalidate>
+
+      <section class="section">
+        <h2 data-i18n="form.recipient">Recipient</h2>
+
+        <div class="field">
+          <label for="name"><span data-i18n="form.name">Recipient / merchant name</span> <span class="hint" data-i18n="form.nameHint">Max 25 characters</span></label>
+          <input id="name" type="text" maxlength="25" data-i18n-attr="placeholder:form.namePlaceholder" placeholder="e.g. Kopi Corner Pte Ltd" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="amount"><span data-i18n="form.amount">Amount</span> <span class="hint" data-i18n="form.optional">Optional</span></label>
+          <div class="money">
+            <span>S$</span>
+            <input id="amount" type="text" inputmode="decimal" data-i18n-attr="placeholder:form.amountPlaceholder" placeholder="Leave blank to let the payer decide">
+          </div>
+          <p class="note" data-i18n="form.amountNote">Set an amount to lock the sum payable. Leave it empty for an open "scan and enter amount" code.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="form.paynow">PayNow</h2>
+
+        <div class="segmented" id="accountType" role="group" aria-label="Account type">
+          <button type="button" data-account="business" aria-pressed="true" data-i18n="form.business">Business</button>
+          <button type="button" data-account="personal" aria-pressed="false" data-i18n="form.personal">Personal</button>
+        </div>
+
+        <div class="field">
+          <label for="proxy" id="proxyLabel">UEN</label>
+          <input id="proxy" type="text" data-i18n-attr="placeholder:form.uenPlaceholder" placeholder="e.g. 201912345K" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="ref"><span data-i18n="form.reference">Reference</span> <span class="hint" data-i18n="form.optional">Optional</span></label>
+          <input id="ref" type="text" maxlength="25" data-i18n-attr="placeholder:form.referencePlaceholder" placeholder="Invoice or order number">
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="form.logos">Logos</h2>
+
+        <div class="field">
+          <label for="logos"><span data-i18n="form.paymentLogos">Payment logos</span> <span class="hint" data-i18n="form.optional">Optional</span></label>
+          <input id="logos" type="file" accept="image/*" multiple>
+          <ul class="logo-list" id="logoList" hidden></ul>
+        </div>
+      </section>
+
+      <details class="more">
+        <summary data-i18n="form.moreWallets">Add more wallets to the SGQR (optional)</summary>
+
+        <div class="field">
+          <label for="grabpay" data-i18n="form.grabpay">GrabPay merchant ID</label>
+          <input id="grabpay" type="text" placeholder="GrabPay merchant ID" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="wechat" data-i18n="form.wechat">WeChat Pay H5 QR URL</label>
+          <input id="wechat" type="text" placeholder="https://…" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="alipay" data-i18n="form.alipay">AliPay static QR URL</label>
+          <input id="alipay" type="text" placeholder="https://qr.alipay.com/…" spellcheck="false">
+        </div>
+      </details>
+
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <div class="form-foot">
+        <p data-i18n="form.privacy">Nothing leaves this page. Scan the code with a banking app before you print it.</p>
+        <button class="linkish" type="reset" data-i18n="form.clear">Clear</button>
+      </div>
+    </form>
+
+    <!-- ================= preview ================= -->
+    <section class="card preview">
+      <div class="tabs" role="tablist" aria-label="QR layout">
+        <button type="button" role="tab" id="tab-poster" aria-selected="true" data-view="poster" data-i18n="preview.tabPoster">SGQR poster</button>
+        <button type="button" role="tab" id="tab-paynow" aria-selected="false" data-view="paynow" data-i18n="preview.tabPaynow">PAYNOW QR</button>
+      </div>
+
+      <div class="stage">
+        <div class="empty" id="empty">
+          <div>
+            <strong id="emptyTitle" data-i18n="empty.title">Your QR appears here</strong>
+            <span id="emptyBody" data-i18n="empty.bodyBusiness">Add a recipient name and a UEN to generate the code.</span>
+          </div>
+        </div>
+        <canvas id="poster" hidden></canvas>
+        <canvas id="paynow" hidden></canvas>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="download" disabled data-i18n="preview.download">Download PNG</button>
+        <button type="button" class="ghost" id="copy" disabled data-i18n="preview.copy">Copy payload</button>
+        <button type="button" class="ghost" id="share" data-i18n="preview.share">Share</button>
+      </div>
+
+      <p class="foot" data-i18n="preview.foot">Open the downloaded PNG on a phone or scan it on screen to check it reads correctly.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footIcons">
+      <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:footer.share;title:footer.share" aria-label="Share" title="Share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button class="footIcon" id="contactBtn" type="button" data-contact-open data-i18n-attr="aria-label:footer.contact;title:footer.contact" aria-label="Contact" title="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </button>
+      <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" data-i18n-attr="aria-label:footer.github;title:footer.github" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" title="Close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<script src="js/vendor/qrcode-generator.js"></script>
+<script src="js/generate-sgqr.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
