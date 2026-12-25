@@ -1,7 +1,4 @@
-(function () {
-  'use strict';
-
-  var STORE = 'sgqr:lang';
+const STORE = 'sgqr:lang';
 
   var DICT = {
     en: {
@@ -366,11 +363,23 @@
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
 
-  window.i18n = {
-    t: t,
-    apply: apply,
-    setLang: setLang,
-    languages: [{ code: 'en', label: 'English' }, { code: 'zh', label: '中文' }, { code: 'ms', label: 'Bahasa Melayu' }, { code: 'ta', label: 'தமிழ்' }],
-    get lang() { return lang; }
-  };
-})();
+window.i18n = {
+  t: t,
+  apply: apply,
+  setLang: setLang,
+  languages: [{ code: 'en', label: 'English' }, { code: 'zh', label: '中文' }, { code: 'ms', label: 'Bahasa Melayu' }, { code: 'ta', label: 'தமிழ்' }],
+  get lang() { return lang; }
+};
+
+/**
+ * Translate a key for an explicit language (used at build time).
+ * @param {string} code - language code ('en', 'zh', 'ms', 'ta')
+ * @param {string} key
+ * @returns {string}
+ */
+export function translate(code, key) {
+  var table = DICT[code] || DICT.en;
+  if (table[key] != null) return table[key];
+  if (DICT.en[key] != null) return DICT.en[key];
+  return key;
+}
