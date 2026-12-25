@@ -1,4 +1,4 @@
-# SGQR Studio
+# SGQR / Paynow Generator
 
 Generate printable SGQR posters and PayNow QR codes — optional fixed amount, extra wallets (GrabPay, WeChat Pay, AliPay), uploaded payment logos, all in your browser.
 
